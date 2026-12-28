@@ -1,0 +1,22 @@
+services:
+  rdgen:
+    # use bryangerlach/rdgen:latest for the latest build
+    #build: .
+    image: bryangerlach/rdgen:latest
+    restart: unless-stopped
+    # Secrets come from a local .env file (gitignored) — never commit real
+    # values here. Copy .env.example to .env and fill it in.
+    env_file:
+      - .env
+    environment:
+      GHBRANCH: "master"
+      PROTOCOL: "https"
+      REPONAME: "rdgen"
+    ports:
+      - "8000:8000"
+    dns:
+      - 8.8.8.8
+    volumes:
+      - ./exe:/opt/rdgen/exe
+      - ./png:/opt/rdgen/png
+      - ./temp_zips:/opt/rdgen/temp_zips
