@@ -149,7 +149,7 @@ jobs:
             --ed25519-public-key "${{ env.update_public_key }}"
 
       - name: Setup Python for icon processing
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
